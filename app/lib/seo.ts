@@ -58,11 +58,19 @@ export function listingCanonicalPath(path: string, search: string) {
   return `${path}${pagination.size ? `?${pagination}` : ''}`;
 }
 
+/** Normalize legacy CMS copy without changing URLs or contact addresses. */
+export function brandText(text: string) {
+  return text.replace(
+    /(?<![\w/@.-])hamza(?:[\s_-]+king|king)(?![\w@.-])/gi,
+    BRAND.name,
+  );
+}
+
 /** Keep the primary keyword first AND the HK MAROC brand visible. */
 export function seoTitle(main: string) {
   const suffix = ` | ${BRAND.name}`;
-  const clean = main
-    .replace(/\s*(?:\||[-–—])\s*(?:HK MAROC|HAMZA KING)\s*$/i, '')
+  const clean = brandText(main)
+    .replace(/\s*(?:\||[-–—])\s*HK MAROC\s*$/i, '')
     .trim();
   const maxMainLength = 65 - suffix.length;
   if (clean.length <= maxMainLength) return `${clean}${suffix}`;
@@ -106,8 +114,8 @@ export function seoMeta(a: MetaArgs) {
     ? listingCanonicalPath(cleanPath, a.location?.search ?? '')
     : cleanPath;
   const url = `${base}${path === '/' ? '' : path}` || base;
-  const title = a.rawTitle ? a.title : seoTitle(a.title);
-  const description = clip(a.description ?? BRAND.tagline);
+  const title = a.rawTitle ? brandText(a.title) : seoTitle(a.title);
+  const description = clip(brandText(a.description ?? BRAND.tagline));
   const duplicate = a.location ? isDuplicateVariant(a.location.search) : false;
   const noindex = a.noindex || duplicate;
   const image = a.image
@@ -228,6 +236,7 @@ export function websiteLd(base: string) {
     '@id': i.site,
     url: base,
     name: BRAND.name,
+    alternateName: 'HKMaroc',
     inLanguage: 'fr-MA',
     publisher: {'@id': i.org},
     potentialAction: {

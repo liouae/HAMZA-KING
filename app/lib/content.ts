@@ -8,7 +8,7 @@ import {SHIPPING} from './config';
 
 export const SITE = {
   /**
-   * Public domain once connected (no trailing slash), e.g. 'https://hamzaking.ma'.
+   * Public domain once connected (no trailing slash), e.g. 'https://hkmaroc.com'.
    * Leave '' to use PUBLIC_SITE_URL or the address the site is served from.
    */
   url: 'https://hkmaroc.com',

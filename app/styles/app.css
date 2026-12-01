@@ -2,7 +2,7 @@
 @import './reset.css';
 
 /* =========================================================================
-   HAMZA KING — design system
+   HK MAROC — design system
    Warm monochrome · technical · premium sport
    ========================================================================= */
 
@@ -4977,7 +4977,7 @@ body:has(.consent) .wa-float {
 }
 
 /* =========================================================================
-   HAMZA KING logo system
+   HK MAROC logo system
    ========================================================================= */
 .brand-logo-img {
   display: block;
@@ -6691,7 +6691,7 @@ body:has(.consent) .wa-float {
   }
 }
 
-/* HAMZA KING — compact colour-image selector refinement — 2026-10-22 */
+/* HK MAROC — compact colour-image selector refinement — 2026-10-22 */
 /* Larger, better-framed colour tiles; full colour names remain readable. */
 .opt--color .opt-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));

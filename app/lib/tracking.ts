@@ -1,5 +1,5 @@
 /**
- * HAMZA KING — one tracking layer for every platform.
+ * HK MAROC — one tracking layer for every platform.
  *
  * Pages and components call `track()` with a GA4-style event; this module
  * fans it out to Google Analytics 4, the Meta Pixel and the TikTok Pixel —

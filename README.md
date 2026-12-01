@@ -1,4 +1,4 @@
-# HAMZAKINGSTORE
+# HK MAROC
 
 Premium sneaker storefront for Morocco, built with **Shopify Hydrogen** (React + React Router) and deployed on **Oxygen**.
 

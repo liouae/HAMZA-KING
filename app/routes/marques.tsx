@@ -56,7 +56,12 @@ export default function BrandsPage() {
             <p className="eyebrow">
               {BRANDS.length} marque{BRANDS.length > 1 ? 's' : ''}
             </p>
-            <h1 className="display-xl">Les marques.</h1>
+            <h1 className="display-xl">Marques de sneakers au Maroc.</h1>
+            <p className="page-intro">
+              Retrouvez les marques proposées par HK MAROC, leurs modèles,
+              coloris et pointures. Livraison gratuite partout au Maroc et
+              paiement à la livraison.
+            </p>
           </div>
           <label className="brands-search">
             <IconSearch />
@@ -74,7 +79,7 @@ export default function BrandsPage() {
 
       <section className="container" aria-label="Toutes les marques">
         {filtered.length ? (
-          <ul className="brand-cards" role="list">
+          <ul className="brand-cards">
             {filtered.map((b, i) => (
               <li
                 key={b.handle}
@@ -117,7 +122,7 @@ export default function BrandsPage() {
                     {b.tagline ? (
                       <p className="brand-card-tag">{b.tagline}</p>
                     ) : null}
-                    <ul className="brand-card-links" role="list">
+                    <ul className="brand-card-links">
                       {brandLinks(b.handle)
                         .slice(1, 4)
                         .map((l) => (
@@ -157,7 +162,7 @@ export default function BrandsPage() {
           {alpha.map(([letter, list]) => (
             <div key={letter} className="brands-az-group">
               <span className="brands-az-letter">{letter}</span>
-              <ul role="list">
+              <ul>
                 {list.map((b) => (
                   <li key={b.handle}>
                     <Link to={`/collections/${b.handle}`}>{b.name}</Link>
