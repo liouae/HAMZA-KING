@@ -3449,6 +3449,16 @@ body:has(.consent) .wa-float {
     transform: translateY(var(--parallax)) scale(1.14);
   }
 }
+/* Keep the initial mobile LCP image still and paintable immediately. The final
+   crop is unchanged; entrance zoom and scroll parallax remain on desktop. */
+@media (max-width: 63.99em) {
+  .hero-product,
+  .hero-media {
+    animation: none;
+    transform: scale(1.06);
+    will-change: auto;
+  }
+}
 .hero-scroll {
   position: absolute;
   right: 28px;
