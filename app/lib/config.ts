@@ -38,7 +38,7 @@ export const TRACKING = {
 
 /**
  * Public review platforms. Leave a value empty to hide it.
- * - trustpilot.url: your public Trustpilot page, e.g. 'https://fr.trustpilot.com/review/hamzaking.ma'
+ * - trustpilot.url: your public Trustpilot page, e.g. 'https://fr.trustpilot.com/review/hkmaroc.com'
  * - trustpilot.businessUnitId: Trustpilot Business → Integrations → TrustBox (data-businessunit-id)
  * - trustpilot.templateId: the TrustBox you're allowed to use (free plan = 1 widget)
  * - googleReviewUrl: Google Business Profile → "Ask for reviews" share link
@@ -128,6 +128,18 @@ export type Brand = {
 };
 
 export const BRANDS: Brand[] = [
+  {
+    name: 'Saucony',
+    handle: 'saucony',
+    tagline: 'ProGrid Omni 9 et silhouettes rétro sportives.',
+    focus: ['lifestyle'],
+  },
+  {
+    name: 'Under Armour',
+    handle: 'under-armour',
+    tagline: 'HOVR Phantom 4 Storm et silhouettes sportives.',
+    focus: ['lifestyle'],
+  },
   {
     name: 'Nike',
     handle: 'nike',

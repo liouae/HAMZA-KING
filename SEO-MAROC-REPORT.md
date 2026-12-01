@@ -1,4 +1,4 @@
-# HAMZA KING — SEO Maroc : stratégie et sprint 1
+# HK MAROC — SEO Maroc : stratégie et sprint 1
 
 _4 octobre 2026_
 
