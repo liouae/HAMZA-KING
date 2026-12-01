@@ -84,8 +84,6 @@ Disallow: /search
 Disallow: /suivi
 Disallow: /*?*filter=
 Disallow: /*?*sort=
-Disallow: /*?*cursor=
-Disallow: /*?*direction=
 Disallow: /*?*price.min=
 Disallow: /*?*price.max=
 ${sitemapUrl ? `Sitemap: ${sitemapUrl}` : ''}`;

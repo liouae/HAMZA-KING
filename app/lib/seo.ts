@@ -5,8 +5,9 @@
  * - The site URL is PUBLIC_SITE_URL if set, otherwise SITE.url
  *   (https://hkmaroc.com). Every other host (*.myshopify.dev preview) points
  *   its canonicals there and is blocked in robots.txt.
- * - Filtered, sorted, paginated or searched URLs are `noindex, follow` and
- *   canonicalise to the clean path, so Google sees one URL per page.
+ * - Filtered, sorted and searched listings are `noindex, follow`.
+ * - Pagination has its own canonical; tracking and product options consolidate
+ *   to the clean URL without excluding the landing page from Search.
  * - Titles put the keyword first and the brand last.
  */
 import {BRAND, SHIPPING, SOCIALS, WHATSAPP_NUMBER} from './config';
@@ -35,24 +36,26 @@ export function resolveSiteUrl(request: Request, env: Env) {
 }
 
 /** Query params that create duplicate versions of a listing page. */
-const DUPLICATE_PARAMS = [
-  'filter',
-  'sort',
-  'cursor',
-  'direction',
-  'price.min',
-  'price.max',
-  'page',
-  'q',
-  'variant',
-  'utm_source',
-  'fbclid',
-];
+const DUPLICATE_PARAMS = ['filter', 'sort', 'price.min', 'price.max', 'q'];
 export function isDuplicateVariant(search: string) {
   const p = new URLSearchParams(search);
   return [...p.keys()].some(
     (k) => DUPLICATE_PARAMS.includes(k) || k.startsWith('filter.'),
   );
+}
+
+/** Only pagination changes which records a listing contains. Do not collapse
+ * later pages into page one or retain campaign/product-option parameters. */
+export function listingCanonicalPath(path: string, search: string) {
+  const source = new URLSearchParams(search);
+  const pagination = new URLSearchParams();
+  if (!isDuplicateVariant(search) && source.get('cursor')) {
+    pagination.set('cursor', source.get('cursor')!);
+    const direction = source.get('direction');
+    if (direction === 'next' || direction === 'previous')
+      pagination.set('direction', direction);
+  }
+  return `${path}${pagination.size ? `?${pagination}` : ''}`;
 }
 
 /** Keep the primary keyword first AND the HK MAROC brand visible. */
@@ -91,12 +94,17 @@ type MetaArgs = {
   jsonLd?: Record<string, unknown>[];
   /** Keep the brand-last suffix off (title already complete). */
   rawTitle?: boolean;
+  /** Collections and journals have distinct, crawlable pages after page one. */
+  pagination?: boolean;
 };
 
 /** Full meta array for a route. */
 export function seoMeta(a: MetaArgs) {
   const base = siteUrl(a.matches);
-  const path = a.path ?? a.location?.pathname ?? '/';
+  const cleanPath = a.path ?? a.location?.pathname ?? '/';
+  const path = a.pagination
+    ? listingCanonicalPath(cleanPath, a.location?.search ?? '')
+    : cleanPath;
   const url = `${base}${path === '/' ? '' : path}` || base;
   const title = a.rawTitle ? a.title : seoTitle(a.title);
   const description = clip(a.description ?? BRAND.tagline);

@@ -8,7 +8,14 @@ import {
 } from '~/components/ProductItem';
 import {COLLECTION_IMAGES} from '~/lib/content';
 import {BRAND, BRANDS} from '~/lib/config';
-import {breadcrumbLd, faqLd, itemListLd, seoMeta, siteUrl} from '~/lib/seo';
+import {
+  breadcrumbLd,
+  faqLd,
+  itemListLd,
+  listingCanonicalPath,
+  seoMeta,
+  siteUrl,
+} from '~/lib/seo';
 import {CollectionView, type Filter} from '~/components/CollectionView';
 import {
   FILTERS_SELECTION,
@@ -32,7 +39,12 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
   const ld: Record<string, unknown>[] = [];
   if (base && nodes.length) {
     ld.push(
-      itemListLd(base, c.title, path, nodes),
+      itemListLd(
+        base,
+        c.title,
+        listingCanonicalPath(path, location.search),
+        nodes,
+      ),
       breadcrumbLd(base, [
         {name: 'Accueil', path: '/'},
         ...(isBrand ? [{name: 'Marques', path: '/marques'}] : []),
@@ -46,6 +58,7 @@ export const meta: Route.MetaFunction = ({data, matches, location}) => {
     matches,
     location,
     path,
+    pagination: true,
     title: c.seo?.title || `${c.title} au Maroc`,
     description:
       c.seo?.description ||

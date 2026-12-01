@@ -245,6 +245,9 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#12100e" />
+        <Meta />
+        {/* Discover the route's high-priority hero image before font preloads. */}
+        <Links />
         <link
           rel="preload"
           href={archivoFont}
@@ -259,8 +262,6 @@ export function Layout({children}: {children?: React.ReactNode}) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <Meta />
-        <Links />
         {/* Vite resolves imports and font URLs before inlining the shared CSS.
             First visits can paint without another render-blocking CDN request. */}
         <style

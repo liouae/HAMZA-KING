@@ -10,6 +10,7 @@ export const meta: Route.MetaFunction = ({data, matches, location}) =>
   seoMeta({
     matches,
     location,
+    pagination: true,
     title: `${data?.blog.title ?? 'Journal'} — guides sneakers et running`,
     description:
       'Guides pointure, entretien, running et nouveautés sneakers au Maroc, par HK MAROC.',
