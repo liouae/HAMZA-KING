@@ -6722,8 +6722,9 @@ body:has(.consent) .wa-float {
 
 .opt--color .opt-item--swatch .opt-swatch .product-photo > img {
   padding: 0;
-  transform: scale(1.08);
-  transform-origin: center;
+  /* ProductPhoto already frames the measured shoe. A second zoom makes
+     colour tiles larger than the catalog and main product photo. */
+  transform: none;
 }
 
 .opt--color .opt-swatch-label {
